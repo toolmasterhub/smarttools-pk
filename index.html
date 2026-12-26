@@ -1,60 +1,82 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1">
-<title>SmartTools PK</title>
-<style>
-*{box-sizing:border-box;
-font-family:Arial,sans-serif}
-body{margin:0;background:#f3f0ff;color:#222}
-header{background:#7c3aed;color:#fff;
-text-align:center;padding:30px 15px}
-header h1{margin:0}
-.grid{max-width:900px;margin:18px auto;
-padding:0 12px;display:grid;
-grid-template-columns:
-repeat(auto-fill,minmax(145px,1fr));gap:11px}
-.card{background:#fff;border:0;
-border-radius:14px;padding:18px 8px;
-font-weight:bold;font-size:15px}
-.card span{display:block;
-font-size:30px;margin-bottom:7px}
-.tool{display:none;max-width:560px;
-margin:16px auto;background:#fff;
-padding:21px;border-radius:16px}
-.tool h2{margin-top:0;color:#6d28d9}
-label{display:block;margin-top:13px;
-font-weight:bold}
-input,select,textarea{width:100%;
-padding:12px;margin-top:6px;
-border:1px solid #ccc;
-border-radius:10px;font-size:16px}
-.go{width:100%;padding:14px;margin-top:17px;
-border:0;border-radius:10px;
-background:#7c3aed;color:#fff;
-font-size:17px;font-weight:bold}
-.green{background:#16a34a}
-.res{margin-top:15px;background:#f5f3ff;
-padding:14px;border-radius:10px;
-line-height:1.8;white-space:pre-line;
-word-break:break-word}
-img{max-width:100%;border-radius:10px;
-margin-top:12px}
-footer{text-align:center;
-padding:25px;color:#666}
-</style>
-</head>
-<body>
-<header>
-<h1>🛠️ SmartTools PK</h1>
-<p>Free tools, login nahi chahiye</p>
-</header>
-<div class="grid" id="menu"></div>
-<div id="tools"></div>
-<footer>SmartTools PK © 2026</footer>
-<canvas id="sheet" width="1800"
-height="1200" style="display:none"></canvas>
-<script>
-const T=[
+['passport','📸','Passport Photo',
+`<label>Photo choose karo</label>
+<input type=file id=pPhoto accept=image/*>
+<label>Mulk</label>
+<select id=pCountry>
+<option value="35x45">Pakistan 35x45</option>
+<option value="51x51">India/USA 51x51</option>
+<option value="35x45">UK/Europe 35x45</option>
+<option value="40x60">Saudi 40x60</option>
+<option value="43x55">UAE 43x55</option>
+<option value="33x48">China 33x48</option>
+<option value="50x70">Canada 50x70</option>
+</select>
+<label>Zoom</label>
+<select id=pZoom>
+<option value=1>Normal</option>
+<option value=1.3>Thori zoom</option>
+<option value=1.6>Zyada zoom</option>
+<option value=.8>Chehra chota</option>
+</select>
+<button class=go
+onclick=makePassport()>Photo Banao</button>
+<div id=pPreview></div>
+<button class="go green" id=pDown
+style=display:none
+onclick=downPassport()>
+⬇️ Print Sheet Download</button>`],
+['bijli','⚡','Bijli Bill',
+`<label>Units</label>
+<input type=number id=bUnits placeholder=250>
+<label>Type</label>
+<select id=bType>
+<option value=u>Unprotected</option>
+<option value=p>Protected</option>
+<option value=l>Lifeline</option>
+</select>
+<label>Load kW</label>
+<input type=number id=bLoad value=2>
+<label>Apna Unit Rate</label>
+<input type=number id=bRate placeholder=100>
+<label>Fixed Charges</label>
+<input type=number id=bFixed>
+<label>GST %</label>
+<input type=number id=bGst value=18>
+<button class=go
+onclick=calcBijli()>Calculate</button>
+<div class=res id=bRes
+style=display:none></div>`],
+['photokb','🖼️','Photo KB Kam',
+`<label>Photo choose karo</label>
+<input type=file id=kPhoto accept=image/*>
+<label>Kitne KB tak?</label>
+<select id=kTarget>
+<option>20</option>
+<option selected>50</option>
+<option>100</option>
+<option>200</option>
+<option>500</option>
+</select>
+<button class=go
+onclick=compressPhoto()>
+Size Kam Karo</button>
+<div id=kPreview></div>
+<button class="go green" id=kDown
+style=display:none onclick=downK()>
+⬇️ Download</button>`],
+['walink','💬','WhatsApp Link',
+`<label>Number</label>
+<input id=wNum placeholder="03001234567">
+<label>Message</label>
+<input id=wMsg placeholder="Assalam o Alaikum">
+<button class=go onclick=makeWa()>
+Link Banao</button>
+<div class=res id=wRes
+style=display:none></div>`],
+['qr','🔳','QR Code',
+`<label>Link ya text</label>
+<input id=qText
+placeholder="https://example.com">
+<button class=go onclick=makeQr()>
+QR Banao</button>
+<div id=qPreview></div>`],
