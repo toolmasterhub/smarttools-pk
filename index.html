@@ -1,72 +1,85 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1">
-<title>SmartTools PK - Free Tools</title>
-<meta name="description"
-content="Passport photo maker, bijli bill calculator, photo size reducer and free tools for Pakistan.">
-<style>
-*{box-sizing:border-box;
-font-family:Arial,sans-serif}
-body{margin:0;background:#f3f0ff;color:#222}
-header{background:#7c3aed;color:#fff;
-text-align:center;padding:34px 15px}
-header h1{margin:0;font-size:32px}
-.grid{max-width:900px;margin:20px auto;
-padding:0 12px;display:grid;
-grid-template-columns:
-repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.card{background:#fff;border-radius:14px;
-padding:20px 8px;font-weight:bold;
-text-align:center;color:#222;
-text-decoration:none;font-size:16px;
-box-shadow:0 3px 10px #0001}
-.card span{display:block;
-font-size:34px;margin-bottom:8px}
-footer{text-align:center;
-padding:25px;color:#666}
-</style>
-</head>
-<body>
-<header>
-<h1>🛠️ SmartTools PK</h1>
-<p>Free tools, login nahi chahiye</p>
-</header>
-<div class="grid">
-<a class="card" href="passport.html">
-<span>📸</span>Passport Photo</a>
-<a class="card" href="bijli.html">
-<span>⚡</span>Bijli Bill</a>
-<a class="card" href="photo-kb.html">
-<span>🖼️</span>Photo KB Kam</a>
-<a class="card" href="whatsapp.html">
-<span>💬</span>WhatsApp Link</a>
-<a class="card" href="qr.html">
-<span>🔳</span>QR Code</a>
-<a class="card" href="word.html">
-<span>📝</span>Word Counter</a>
-<a class="card" href="age.html">
-<span>🎂</span>Age Calculator</a>
-<a class="card" href="bmi.html">
-<span>⚖️</span>BMI</a>
-<a class="card" href="percentage.html">
-<span>%</span>Percentage</a>
-<a class="card" href="discount.html">
-<span>🏷️</span>Discount</a>
-<a class="card" href="emi.html">
-<span>🏦</span>Loan EMI</a>
-<a class="card" href="zakat.html">
-<span>🕌</span>Zakat</a>
-<a class="card" href="gold.html">
-<span>🥇</span>Sona Tola</a>
-<a class="card" href="marla.html">
-<span>📏</span>Marla Kanal</a>
-<a class="card" href="password.html">
-<span>🔐</span>Password</a>
-</div>
-<footer>SmartTools PK © 2026
-<br>Made in Pakistan 🇵🇰</footer>
-</body>
-</html>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartTools PK</title><style>
+body{font-family:Arial;margin:0;background:#f3f0ff}
+header{background:#7c3aed;color:#fff;text-align:center;padding:26px}
+.b{max-width:540px;margin:12px auto;background:#fff;padding:16px;border-radius:14px}
+input,select,textarea{width:100%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:9px;box-sizing:border-box;font-size:16px}
+button{width:100%;padding:13px;border:0;border-radius:9px;background:#7c3aed;color:#fff;font-weight:bold}
+.r{background:#f5f3ff;padding:11px;border-radius:9px;margin-top:9px;white-space:pre-line;word-break:break-all;display:none}
+img{max-width:100%;margin-top:9px}</style></head><body>
+<header><h1>🛠️ SmartTools PK</h1><p>Free tools, login nahi</p></header>
+<div class="b"><h2>📸 Passport Photo</h2>
+<input type="file" id="pf" accept="image/*">
+<select id="pc"><option value="413x531">Pakistan 35x45</option>
+<option value="602x602">India/USA 51x51</option>
+<option value="472x709">Saudi 40x60</option>
+<option value="508x650">UAE 43x55</option></select>
+<button onclick="passport()">Download Karo</button><div id="pp"></div></div>
+<div class="b"><h2>🖼️ Photo KB Kam</h2>
+<input type="file" id="kf" accept="image/*">
+<select id="kt"><option>20</option><option selected>50</option>
+<option>100</option><option>200</option></select>
+<button onclick="kb()">Size Kam Karo</button><div id="kp"></div></div>
+<div class="b"><h2>🧮 Calculator</h2>
+<select id="tool">
+<option value="bijli">⚡ Bijli (Units, Rate)</option>
+<option value="bmi">⚖️ BMI (Kg, Height cm)</option>
+<option value="per">% Percentage (Marks, Total)</option>
+<option value="disc">🏷️ Discount (Price, %)</option>
+<option value="emi">🏦 EMI (Loan, Months)</option>
+<option value="zakat">🕌 Zakat (Raqam)</option>
+<option value="gold">🥇 Sona (Gram, Tola Rate)</option>
+<option value="marla">📏 Marla (Marla, Rate)</option>
+<option value="age">🎂 Age (Birth Year)</option></select>
+<input type="number" id="a" placeholder="Pehli value">
+<input type="number" id="b2" placeholder="Doosri value">
+<button onclick="calc()">Calculate</button><div class="r" id="cr"></div></div>
+<div class="b"><h2>💬 WhatsApp / 🔳 QR / 📝 Words</h2>
+<input id="tx" placeholder="Number, link ya text">
+<button onclick="wa()">WhatsApp Link</button>
+<button onclick="qr()" style="margin-top:7px">QR Code</button>
+<button onclick="words()" style="margin-top:7px">Word Count</button>
+<button onclick="pass()" style="margin-top:7px">🔐 Password Banao</button>
+<div class="r" id="tr"></div><div id="qp"></div></div>
+<script>
+let $=i=>document.getElementById(i),v=i=>parseFloat($(i).value)||0,I,J;
+function load(id,cb){$(id).onchange=e=>{let r=new FileReader();
+r.onload=ev=>{let i=new Image();i.onload=()=>cb(i);i.src=ev.target.result};
+r.readAsDataURL(e.target.files[0])}}
+load('pf',i=>I=i);load('kf',i=>J=i);
+function dl(h,n){let a=document.createElement('a');a.href=h;a.download=n;a.click()}
+function passport(){if(!I)return alert('Photo choose karo');
+let s=$('pc').value.split('x'),w=+s[0],h=+s[1],c=document.createElement('canvas');
+c.width=w;c.height=h;let sw=I.width,sh=sw*h/w;
+if(sh>I.height){sh=I.height;sw=sh*w/h}
+c.getContext('2d').drawImage(I,(I.width-sw)/2,0,sw,sh,0,0,w,h);
+let d=c.toDataURL();$('pp').innerHTML='<img src="'+d+'">';dl(d,'passport.png')}
+function kb(){if(!J)return alert('Photo choose karo');
+let t=v('kt')*1024,sc=1,q=.9,d;
+for(let i=0;i<30;i++){let c=document.createElement('canvas');
+c.width=J.width*sc;c.height=J.height*sc;
+c.getContext('2d').drawImage(J,0,0,c.width,c.height);
+d=c.toDataURL('image/jpeg',q);if(d.length*3/4<=t)break;q>.35?q-=.08:sc*=.85}
+$('kp').innerHTML='<b>'+Math.round(d.length*3/4/1024)+' KB</b><img src="'+d+'">';
+dl(d,'photo.jpg')}
+function show(t){$('tr').style.display='block';$('tr').textContent=t}
+function calc(){let a=v('a'),b=v('b2'),t=$('tool').value,r='';
+if(t=='bijli')r='Bill Rs '+Math.round(a*(b||35)*1.18);
+if(t=='bmi')r='BMI '+(a/((b/100)**2)).toFixed(1);
+if(t=='per')r=(a/b*100).toFixed(2)+'%';
+if(t=='disc')r='Final Rs '+Math.round(a-a*b/100);
+if(t=='emi')r='Monthly Rs '+Math.round(a*1.2/b);
+if(t=='zakat')r='Zakat Rs '+Math.round(a*.025);
+if(t=='gold')r='Rs '+Math.round(a/11.664*b);
+if(t=='marla')r=(a/20)+' Kanal, Rs '+(a*b);
+if(t=='age')r=(2026-a)+' saal';
+$('cr').style.display='block';$('cr').textContent=r}
+function wa(){let n=$('tx').value.replace(/[^0-9]/g,'');
+if(n[0]=='0')n='92'+n.slice(1);show('https://wa.me/'+n)}
+function qr(){$('qp').innerHTML='<img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent($('tx').value)+'">'}
+function words(){let t=$('tx').value.trim();
+show('Words '+(t?t.split(/\s+/).length:0)+', Characters '+t.length)}
+function pass(){let c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$',p='';
+for(let i=0;i<14;i++)p+=c[Math.floor(Math.random()*c.length)];show(p)}
+</script></body></html>
