@@ -163,3 +163,64 @@ else{energy=100*10.54+(u-100)*13.01;fixed=300*load;rateText='Rs 10.54 / 13.01 pe
 }else{
 let slabs=[[100,22.44,275],[200,28.91,300],[300,33.10,350],[400,36.46,400],[500,38.95,500],[600,40.22,675],[700,41.85,675],[Infinity,47.20,675]];
 let s=slabs.find(x=>u<=x[0]);energy=u*s
+  [1];fixed=s[2]*load;rateText='Rs '+s[1]+' per unit';
+}
+if(has('bFixed'))fixed=val('bFixed');
+let gstRate=has('bGst')?val('bGst'):18;
+let gst=(energy+fixed)*gstRate/100;
+show('bResult','Units: <b>'+u+'</b> ('+rateText+')<br>Energy Charges: <b>'+rs(energy)+'</b><br>Fixed Charges: <b>'+rs(fixed)+'</b><br>GST ('+gstRate+'%): <b>'+rs(gst)+'</b><br><br>💡 Andazan Bill:<br><b style="font-size:26px;color:#6d28d9">'+rs(energy+fixed+gst)+'</b>');
+}
+
+function calcSalaryTax(){
+let monthly=val('sSalary');
+if(monthly<=0){show('sResult','Pehle monthly salary likho.');return}
+let y=monthly*12,tax=0,note='FBR slab ke mutabiq';
+if(has('sRate')){
+tax=y*val('sRate')/100;note='Tumhare '+val('sRate')+'% rate ke mutabiq';
+}else{
+if(y<=600000)tax=0;
+else if(y<=1200000)tax=(y-600000)*0.01;
+else if(y<=2200000)tax=6000+(y-1200000)*0.11;
+else if(y<=3200000)tax=116000+(y-2200000)*0.20;
+else if(y<=4100000)tax=316000+(y-3200000)*0.25;
+else if(y<=5600000)tax=541000+(y-4100000)*0.29;
+else if(y<=7000000)tax=976000+(y-5600000)*0.32;
+else tax=1424000+(y-7000000)*0.35;
+}
+let deduct=val('sDeduct');
+show('sResult','Monthly Salary: <b>'+rs(monthly)+'</b><br>Saal ki Salary: <b>'+rs(y)+'</b><br>Saal ka Tax: <b>'+rs(tax)+'</b> ('+note+')<br><br>💼 Har mahine tax katega:<br><b style="font-size:26px;color:#6d28d9">'+rs(tax/12)+'</b>'+(deduct>0?'<br>Doosri katoti: <b>'+rs(deduct)+'</b>':'')+'<br>Ghar le jane wali salary: <b>'+rs(monthly-tax/12-deduct)+'</b>');
+}
+
+function calcSolar(){
+let units=val('soUnits'),watt=val('soWatt')||585,price=val('soPrice')||250,gen=val('soGen')||120;
+if(units<=0){show('soResult','Pehle mahine ke units likho.');return}
+let kw=units/gen;
+let panels=Math.ceil(kw*1000/watt);
+let systemKw=panels*watt/1000;
+let cost=systemKw*1000*price;
+show('soResult','Mahine ke units: <b>'+units+'</b><br>Chahiye system: <b>'+systemKw.toFixed(1)+' kW</b><br>Panel lagenge: <b>'+panels+' panel</b> ('+watt+' watt walay)<br><br>☀️ Andazan kharcha:<br><b style="font-size:26px;color:#6d28d9">'+rs(cost)+'</b>');
+}
+
+function calcGold(){
+let tg=val('gTolaGram')||11.664;
+let grams=val('gTola')*tg+val('gMasha')*(tg/12)+val('gGram');
+if(grams<=0){show('gResult','Pehle sona ka wazan likho.');return}
+let tola=grams/tg;
+let html='Total wazan: <b>'+grams.toFixed(2)+' gram</b><br>= <b>'+tola.toFixed(3)+' tola</b><br>= <b>'+(grams/(tg/12)).toFixed(2)+' masha</b>';
+let price=val('gPrice');
+if(price>0)html+='<br><br>🥇 Andazan qeemat:<br><b style="font-size:26px;color:#6d28d9">'+rs(tola*price)+'</b>';
+show('gResult',html);
+}
+
+function calcAge(){let d=new Date(document.getElementById('dob').value);if(isNaN(d)){show('ageResult','Pehle date of birth select karo.');return}let t=new Date();let y=t.getFullYear()-d.getFullYear();let m=t.getMonth()-d.getMonth();let day=t.getDate()-d.getDate();if(day<0){m--;day+=30}if(m<0){y--;m+=12}show('ageResult','Aapki umar: <b>'+y+' saal, '+m+' mahine, '+day+' din</b>')}
+function calcBMI(){let h=((val('feet')*12)+val('inches'))*0.0254;if(h<=0){show('bmiResult','Pehle weight aur height likho.');return}let bmi=val('weight')/(h*h);let cat=bmi<18.5?'Kam wazan':bmi<25?'Theek wazan':bmi<30?'Zyada wazan':'Motapa';show('bmiResult','Aapka BMI: <b>'+bmi.toFixed(1)+'</b><br>'+cat)}
+function calcPercent(){if(val('pTotal')<=0){show('pResult','Pehle total number likho.');return}show('pResult','Percentage: <b>'+(val('pObtained')/val('pTotal')*100).toFixed(2)+'%</b>')}
+function calcEMI(){let p=val('loan'),r=val('rate')/1200,n=val('years')*12;if(p<=0||n<=0){show('emiResult','Pehle loan aur time likho.');return}let emi=r>0?p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):p/n;show('emiResult','Monthly EMI: <b>'+rs(emi)+'</b><br>Total Payment: <b>'+rs(emi*n)+'</b>')}
+function calcDiscount(){let save=val('price')*val('disc')/100;show('dResult','Bachat: <b>'+rs(save)+'</b><br>Final Price: <b>'+rs(val('price')-save)+'</b>')}
+function calcMarla(){let m=val('marlaInput'),size=parseFloat(document.getElementById('marlaSize').value);show('mResult',m+' Marla = <b>'+(m*size).toLocaleString()+' Square Feet</b><br>'+m+' Marla = <b>'+(m/20)+' Kanal</b>')}
+function genPass(){let len=val('passLen')||14;if(len<4)len=4;if(len>64)len=64;let c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$%';let p='';for(let i=0;i<len;i++)p+=c[Math.floor(Math.random()*c.length)];show('passResult','<b>'+p+'</b>')}
+function countWords(){let t=document.getElementById('textInput').value.trim();show('wResult','Words: <b>'+(t?t.split(/\s+/).length:0)+'</b><br>Characters: <b>'+t.length+'</b>')}
+function calcGST(){let tax=val('gstAmount')*val('gstRate')/100;show('gstResult','GST: <b>'+rs(tax)+'</b><br>Total: <b>'+rs(val('gstAmount')+tax)+'</b>')}
+</script>
+</body>
+</html>
