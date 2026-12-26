@@ -3,144 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartTools-PK - Free Online Calculators Pakistan</title>
-<meta name="description" content="Free online calculators for Pakistan: Age, Percentage, Discount, EMI, BMI, Tax and more.">
+<title>SmartTools PK - Zakat, Bijli Bill, Marla Calculator Pakistan</title>
+<meta name="description" content="Free Zakat Calculator, Electricity Bill Calculator Pakistan, Marla to Square Feet, Age, BMI and more.">
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f4f6fb;color:#222}
-header{background:#0b5ed7;color:#fff;padding:18px;text-align:center}
-.hero{text-align:center;padding:25px 15px}
-.hero h1{margin:0 0 8px}
-#search{width:90%;max-width:450px;padding:13px;border:1px solid #ccc;border-radius:10px;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;padding:18px;max-width:1000px;margin:auto}
-.card{background:#fff;padding:20px 10px;border-radius:14px;text-align:center;box-shadow:0 2px 8px #0001;cursor:pointer}
-.card:hover{transform:translateY(-2px)}
-.icon{font-size:32px}
-.tool{display:none;background:#fff;max-width:550px;margin:20px auto;padding:22px;border-radius:14px;box-shadow:0 2px 10px #0002}
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
-button{width:100%;padding:13px;background:#0b5ed7;color:#fff;border:0;border-radius:8px;font-size:16px;cursor:pointer}
-.result{margin-top:15px;background:#eaf2ff;padding:14px;border-radius:8px;font-weight:bold;line-height:1.6}
+body{margin:0;background:#f3f0ff;color:#222}
+header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;text-align:center;padding:35px 15px}
+header h1{margin:0;font-size:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;padding:20px;max-width:900px;margin:auto}
+.card{background:#fff;border-radius:16px;padding:22px 10px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.08);cursor:pointer;font-weight:bold}
+.card span{display:block;font-size:34px;margin-bottom:8px}
+.tool{display:none;max-width:550px;margin:20px auto;background:#fff;padding:22px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+label{display:block;margin-top:14px;font-weight:bold}
+input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:10px;font-size:16px;background:#fff}
+button{width:100%;padding:14px;margin-top:18px;border:0;border-radius:10px;background:#7c3aed;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+.back{background:#eee;color:#333}
+.result{margin-top:18px;background:#f3f0ff;padding:16px;border-radius:12px;font-size:17px;line-height:1.7}
 footer{text-align:center;padding:25px;color:#666}
 </style>
 </head>
 <body>
-<header><h2>🛠️ SmartTools-PK</h2></header>
-<section class="hero">
-<h1>Free Online Calculators</h1>
-<p>Fast, free tools made for Pakistan 🇵🇰</p>
-<input id="search" placeholder="🔍 Search tools..." onkeyup="searchTools()">
-</section>
+<header><h1>🛠️ SmartTools PK</h1><p>Free Online Calculators for Pakistan</p></header>
 
-<div class="grid" id="grid">
-<div class="card" onclick="showTool('age')"><div class="icon">🎂</div><h3>Age Calculator</h3><p>Calculate exact age</p></div>
-<div class="card" onclick="showTool('percent')"><div class="icon">📊</div><h3>Percentage Calculator</h3><p>Calculate percentages</p></div>
-<div class="card" onclick="showTool('discount')"><div class="icon">🏷️</div><h3>Discount Calculator</h3><p>Find sale price</p></div>
-<div class="card" onclick="showTool('emi')"><div class="icon">🏦</div><h3>Loan EMI Calculator</h3><p>Monthly installment</p></div>
-<div class="card" onclick="showTool('bmi')"><div class="icon">⚖️</div><h3>BMI Calculator</h3><p>Check body mass index</p></div>
-<div class="card" onclick="showTool('unit')"><div class="icon">📏</div><h3>Unit Converter</h3><p>Convert units</p></div>
-<div class="card" onclick="showTool('currency')"><div class="icon">💱</div><h3>Currency Converter</h3><p>USD to PKR</p></div>
-<div class="card" onclick="showTool('gst')"><div class="icon">🧾</div><h3>GST / VAT Calculator</h3><p>Add tax amount</p></div>
-<div class="card" onclick="showTool('tax')"><div class="icon">💼</div><h3>Salary Tax Pakistan</h3><p>Estimate income tax</p></div>
+<div id="home" class="grid">
+<div class="card" onclick="openTool('zakat')"><span>🕌</span>Zakat Calculator</div>
+<div class="card" onclick="openTool('bijli')"><span>💡</span>Bijli Bill Calculator</div>
+<div class="card" onclick="openTool('marla')"><span>🏠</span>Marla to Square Feet</div>
+<div class="card" onclick="openTool('age')"><span>🎂</span>Age Calculator</div>
+<div class="card" onclick="openTool('bmi')"><span>⚖️</span>BMI Calculator</div>
+<div class="card" onclick="openTool('percent')"><span>%</span>Percentage Calculator</div>
+<div class="card" onclick="openTool('emi')"><span>🏦</span>EMI Calculator</div>
+<div class="card" onclick="openTool('discount')"><span>🏷️</span>Discount Calculator</div>
+<div class="card" onclick="openTool('password')"><span>🔐</span>Password Generator</div>
+<div class="card" onclick="openTool('word')"><span>📝</span>Word Counter</div>
+<div class="card" onclick="openTool('gst')"><span>🧾</span>GST Calculator</div>
 </div>
 
-<div class="tool" id="age">
-<h2>🎂 Age Calculator</h2>
-<label>Date of Birth</label>
-<input type="date" id="dob">
-<button onclick="calcAge()">Calculate Age</button>
-<div class="result" id="ageResult">Your age will appear here</div>
+<div id="zakat" class="tool">
+<h2>🕌 Zakat Calculator</h2>
+<p>Jo cheez nahi hai, wahan 0 likh do.</p>
+<label>Cash / Bank Balance (Rs)</label><input id="zCash" type="number" placeholder="Misal: 500000">
+<label>Sona (Gold) ki qeemat (Rs)</label><input id="zGold" type="number" placeholder="Misal: 300000">
+<label>Chandi (Silver) ki qeemat (Rs)</label><input id="zSilver" type="number" placeholder="0">
+<label>Business / Dukaan ka samaan (Rs)</label><input id="zBusiness" type="number" placeholder="0">
+<label>Qarza jo dena hai (Rs)</label><input id="zDebt" type="number" placeholder="0">
+<label>Nisab ki qeemat (Rs)</label><input id="zNisab" type="number" placeholder="52.5 tola chandi ki aaj ki qeemat">
+<button onclick="calcZakat()">Calculate Zakat</button>
+<div id="zResult" class="result" style="display:none"></div>
+<button class="back" onclick="goHome()">← Back to Tools</button>
 </div>
 
-<div class="tool" id="percent">
-<h2>📊 Percentage Calculator</h2>
-<input type="number" id="p1" placeholder="Percentage %">
-<input type="number" id="p2" placeholder="Of number">
-<button onclick="r('percentResult',(v('p1')/100*v('p2')).toFixed(2))">Calculate</button>
-<div class="result" id="percentResult"></div>
+<div id="bijli" class="tool">
+<h2>💡 Bijli Bill Calculator Pakistan</h2>
+<label>Units kitne use hue?</label><input id="units" type="number" placeholder="Misal: 250">
+<label>Consumer type</label>
+<select id="ctype">
+<option value="unprotected">Unprotected (aam ghar)</option>
+<option value="protected">Protected (pichle 6 mahine 200 se kam units)</option>
+</select>
+<label>Sanctioned Load (kW)</label><input id="load" type="number" value="2">
+<button onclick="calcBijli()">Calculate Bill</button>
+<div id="bResult" class="result" style="display:none"></div>
+<p style="color:#666;font-size:14px">Ye andazan bill hai. Fuel charges aur tax har mahine badalte hain, asal bill thora mukhtalif ho sakta hai.</p>
+<button class="back" onclick="goHome()">← Back to Tools</button>
 </div>
 
-<div class="tool" id="discount">
-<h2>🏷️ Discount Calculator</h2>
-<input type="number" id="d1" placeholder="Original Price Rs">
-<input type="number" id="d2" placeholder="Discount %">
-<button onclick="r('discountResult','Final Price: Rs '+(v('d1')-v('d1')*v('d2')/100).toFixed(2))">Calculate</button>
-<div class="result" id="discountResult"></div>
+<div id="marla" class="tool">
+<h2>🏠 Marla to Square Feet</h2>
+<label>Marla likho</label><input id="marlaInput" type="number" placeholder="Misal: 5">
+<button onclick="calcMarla()">Convert Karo</button>
+<div id="mResult" class="result" style="display:none"></div>
+<label>Square Feet likho</label><input id="sqftInput" type="number" placeholder="Misal: 1361">
+<button onclick="calcSqft()">Marla Mein Convert Karo</button>
+<div id="sResult" class="result" style="display:none"></div>
+<button class="back" onclick="goHome()">← Back to Tools</button>
 </div>
 
-<div class="tool" id="emi">
-<h2>🏦 Loan EMI Calculator</h2>
-<input type="number" id="e1" placeholder="Loan Amount Rs">
-<input type="number" id="e2" placeholder="Interest Rate % per year">
-<input type="number" id="e3" placeholder="Years">
-<button onclick="calcEMI()">Calculate EMI</button>
-<div class="result" id="emiResult"></div>
-</div>
+<div id="age" class="tool"><h2>🎂 Age Calculator</h2><label>Date of Birth</label><input id="dob" type="date"><button onclick="calcAge()">Calculate Age</button><div id="ageResult" class="result" style="display:none"></div><button class="back" onclick="goHome()">← Back</button></div>
+<div id="bmi" class="tool"><h2>⚖️ BMI Calculator</h2><label>Weight (kg)</label><input id="weight" type="number"><label>Height (feet)</label><input id="feet" type="number"><label>Height (inches)</label><input id="inches" type="number"><button onclick="calcBMI()">Calculate BMI</button><div id="bmiResult" class="result" style="display:none"></div><button class="back" onclick="goHome()">← Back</button></div>
+<div id="percent" class="tool"><h2>% Percentage Calculator</h2><label>Total Number</label><input id="pTotal" type="number"><label>Obtained Number</label><input id="pObtained" type="number"><button onclick="calcPercent()">Calculate</button><div id="pResult" class="result" style="display:none"></div><button class="back" onclick="goHome()">← Back</button></div>
+<div id="emi" class="tool"><h2>🏦 EMI Calculator</h2><label>Loan Amount (Rs)</label><input id="loan" type="number"><label>Interest Rate % (yearly)</label><input id="rate" type="number"><label>Time (years)</label><input id="years" type="number"><button onclick="calcEMI()">Calculate EMI</button><div id="emiResult" class="result" style="display:none"></div><button class="back" onclick="goHome()">← Back</button></div>
+<div id="discount" class="tool"><h2>🏷️ Discount Calculator</h2><label>Original Price (Rs)</label><input id="price" type="number"><label>Discount %</label><input id="disc" type="number"><button onclick="calcDiscount()">Calculate</button><div id="dResult" class="result" style="display:none"></div><button class="back" onclick="goHome()">← Back</button></div>
+<div id="password" class="tool"><h2>🔐 Password Generator</h2><button onclick="genPass()">Generate Strong Password</button><div id="passResult" class="result" style="display:none;word-break:break-all"></div><button class="back" onclick="goHome()">← Back</button></div>
+<div id="word" class="tool"><h2>📝 Word Counter</h2><label>Text likho</label><input id="textInput" type="text"><button onclick="countWords()">Count</button><div id="wResult" class="result" style="display:none"></div><button class="back" onclick="goHome()">← Back</button></div>
+<div id="gst" class="tool"><h2>🧾 GST Calculator</h2><label>Amount (Rs)</label><input id="gstAmount" type="number"><label>GST %</label><input id="gstRate" type="number" value="18"><button onclick="calcGST()">Calculate</button><div id="gResult" class="result" style="display:none"></div><button class="back" onclick="goHome()">← Back</button></div>
 
-<div class="tool" id="bmi">
-<h2>⚖️ BMI Calculator</h2>
-<input type="number" id="b1" placeholder="Weight kg">
-<input type="number" id="b2" placeholder="Height cm">
-<button onclick="r('bmiResult','BMI: '+(v('b1')/((v('b2')/100)**2)).toFixed(1))">Calculate</button>
-<div class="result" id="bmiResult"></div>
-</div>
-
-<div class="tool" id="unit">
-<h2>📏 Unit Converter</h2>
-<input type="number" id="u1" placeholder="Kilometers">
-<button onclick="r('unitResult',v('u1')+' km = '+(v('u1')*1000)+' meters = '+(v('u1')*0.621371).toFixed(2)+' miles')">Convert</button>
-<div class="result" id="unitResult"></div>
-</div>
-
-<div class="tool" id="currency">
-<h2>💱 Currency Converter</h2>
-<input type="number" id="c1" placeholder="USD Amount">
-<input type="number" id="c2" placeholder="1 USD = PKR rate">
-<button onclick="r('currencyResult','PKR '+(v('c1')*v('c2')).toLocaleString())">Convert</button>
-<div class="result" id="currencyResult"></div>
-</div>
-
-<div class="tool" id="gst">
-<h2>🧾 GST / VAT Calculator</h2>
-<input type="number" id="g1" placeholder="Amount Rs">
-<input type="number" id="g2" placeholder="GST %" value="18">
-<button onclick="r('gstResult','Total: Rs '+(v('g1')+v('g1')*v('g2')/100).toFixed(2))">Calculate</button>
-<div class="result" id="gstResult"></div>
-</div>
-
-<div class="tool" id="tax">
-<h2>💼 Salary Tax Pakistan</h2>
-<input type="number" id="t1" placeholder="Monthly Salary Rs">
-<button onclick="r('taxResult','Yearly Salary: Rs '+(v('t1')*12).toLocaleString()+'<br>Tax slabs change yearly, please verify from FBR.')">Calculate</button>
-<div class="result" id="taxResult"></div>
-</div>
-
-<footer>© 2026 SmartTools-PK</footer>
+<footer>SmartTools PK © 2026</footer>
 
 <script>
-function v(id){return parseFloat(document.getElementById(id).value)||0}
-function r(id,txt){document.getElementById(id).innerHTML=txt}
-function showTool(id){
-document.querySelectorAll('.tool').forEach(t=>t.style.display='none');
-let el=document.getElementById(id);el.style.display='block';el.scrollIntoView({behavior:'smooth'});
+function openTool(id){document.getElementById('home').style.display='none';document.querySelectorAll('.tool').forEach(t=>t.style.display='none');document.getElementById(id).style.display='block';window.scrollTo(0,0)}
+function goHome(){document.querySelectorAll('.tool').forEach(t=>t.style.display='none');document.getElementById('home').style.display='grid'}
+function show(id,html){let e=document.getElementById(id);e.style.display='block';e.innerHTML=html}
+function val(id){return parseFloat(document.getElementById(id).value)||0}
+function rs(n){return 'Rs '+Math.round(n).toLocaleString('en-PK')}
+
+function calcZakat(){
+let total=val('zCash')+val('zGold')+val('zSilver')+val('zBusiness')-val('zDebt');
+let nisab=val('zNisab');
+if(total<=0){show('zResult','Pehle apni dolat ki rakam likho.');return}
+if(nisab>0&&total<nisab){show('zResult','Total dolat: <b>'+rs(total)+'</b><br>Ye nisab ('+rs(nisab)+') se kam hai, <b>Zakat farz nahi</b> hai.');return}
+show('zResult','Total zakat wali dolat: <b>'+rs(total)+'</b><br><br>🕌 Aapki Zakat (2.5%):<br><b style="font-size:26px;color:#6d28d9">'+rs(total*0.025)+'</b>');
 }
-function searchTools(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.card').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none');
+
+function calcBijli(){
+let u=val('units'),load=val('load')||1,type=document.getElementById('ctype').value;
+if(u<=0){show('bResult','Pehle units likho.');return}
+let energy=0,fixed=0,rateText='';
+if(type==='protected'&&u<=200){
+energy=Math.min(u,100)*10.54+Math.max(0,u-100)*13.01;
+fixed=(u<=100?200:300)*load;
+rateText='Protected slab';
+}else{
+let slabs=[[100,22.44,275],[200,28.91,300],[300,33.10,350],[400,36.46,400],[500,38.95,500],[600,40.22,675],[700,41.85,675],[999999,47.20,675]];
+for(let s of slabs){if(u<=s[0]){energy=u*s[1];fixed=s[2]*load;rateText='Rs '+s[1]+' per unit';break}}
 }
-function calcAge(){
-let dob=new Date(document.getElementById('dob').value);
-if(!dob.getTime()){r('ageResult','Please select date of birth');return}
-let now=new Date(),y=now.getFullYear()-dob.getFullYear(),m=now.getMonth()-dob.getMonth(),d=now.getDate()-dob.getDate();
-if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
-if(m<0){y--;m+=12}
-let days=Math.floor((now-dob)/86400000);
-r('ageResult',`You are ${y} years, ${m} months and ${d} days old.<br>Total days: ${days.toLocaleString()}`);
+let subtotal=energy+fixed;
+let gst=subtotal*0.18;
+show('bResult','Units: <b>'+u+'</b> ('+rateText+')<br>Energy Charges: <b>'+rs(energy)+'</b><br>Fixed Charges: <b>'+rs(fixed)+'</b><br>GST (18%): <b>'+rs(gst)+'</b><br><br>💡 Andazan Bill:<br><b style="font-size:26px;color:#6d28d9">'+rs(subtotal+gst)+'</b>');
 }
-function calcEMI(){
-let p=v('e1'),rate=v('e2')/1200,n=v('e3')*12;
-let emi=rate?p*rate*Math.pow(1+rate,n)/(Math.pow(1+rate,n)-1):p/n;
-r('emiResult','Monthly EMI: Rs '+emi.toFixed(2));
-}
+
+function calcMarla(){let m=val('marlaInput');show('mResult',m+' Marla = <b>'+(m*272.25).toLocaleString()+' Square Feet</b><br>'+m+' Marla = <b>'+(m/20)+' Kanal</b>')}
+function calcSqft(){let s=val('sqftInput');show('sResult',s.toLocaleString()+' Square Feet = <b>'+(s/272.25).toFixed(2)+' Marla</b>')}
+function calcAge(){let d=new Date(document.getElementById('dob').value);let t=new Date();let y=t.getFullYear()-d.getFullYear();let m=t.getMonth()-d.getMonth();let day=t.getDate()-d.getDate();if(day<0){m--;day+=30}if(m<0){y--;m+=12}show('ageResult','Aapki umar: <b>'+y+' saal, '+m+' mahine, '+day+' din</b>')}
+function calcBMI(){let h=((val('feet')*12)+val('inches'))*0.0254;show('bmiResult','Aapka BMI: <b>'+(val('weight')/(h*h)).toFixed(1)+'</b>')}
+function calcPercent(){show('pResult','Percentage: <b>'+(val('pObtained')/val('pTotal')*100).toFixed(2)+'%</b>')}
+function calcEMI(){let p=val('loan'),r=val('rate')/1200,n=val('years')*12;let emi=p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);show('emiResult','Monthly EMI: <b>'+rs(emi)+'</b><br>Total: <b>'+rs(emi*n)+'</b>')}
+function calcDiscount(){let save=val('price')*val('disc')/100;show('dResult','Bachat: <b>'+rs(save)+'</b><br>Final Price: <b>'+rs(val('price')-save)+'</b>')}
+function genPass(){let c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$%';let p='';for(let i=0;i<14;i++)p+=c[Math.floor(Math.random()*c.length)];show('passResult','<b>'+p+'</b>')}
+function countWords(){let t=document.getElementById('textInput').value.trim();show('wResult','Words: <b>'+(t?t.split(/\s+/).length:0)+'</b><br>Characters: <b>'+t.length+'</b>')}
+function calcGST(){let tax=val('gstAmount')*val('gstRate')/100;show('gResult','GST: <b>'+rs(tax)+'</b><br>Total: <b>'+rs(val('gstAmount')+tax)+'</b>')}
 </script>
 </body>
 </html>
