@@ -3,20 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartTools-PK | ToolMaster Hub</title>
+<title>SmartTools-PK - Free Online Calculators Pakistan</title>
+<meta name="description" content="Free online calculators for Pakistan: Age, Percentage, Discount, EMI, BMI, Tax and more.">
 <style>
-body{font-family:Arial,sans-serif;background:#0f172a;color:#fff;text-align:center;padding:40px 20px;margin:0}
-h1{color:#22c55e;font-size:36px}
-p{color:#cbd5e1;font-size:18px}
-.card{background:#1e293b;padding:20px;margin:15px auto;max-width:400px;border-radius:12px}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f4f6fb;color:#222}
+header{background:#0b5ed7;color:#fff;padding:18px;text-align:center}
+.hero{text-align:center;padding:25px 15px}
+.hero h1{margin:0 0 8px}
+#search{width:90%;max-width:450px;padding:13px;border:1px solid #ccc;border-radius:10px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;padding:18px;max-width:1000px;margin:auto}
+.card{background:#fff;padding:20px 10px;border-radius:14px;text-align:center;box-shadow:0 2px 8px #0001;cursor:pointer}
+.card:hover{transform:translateY(-2px)}
+.icon{font-size:32px}
+.tool{display:none;background:#fff;max-width:550px;margin:20px auto;padding:22px;border-radius:14px;box-shadow:0 2px 10px #0002}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{width:100%;padding:13px;background:#0b5ed7;color:#fff;border:0;border-radius:8px;font-size:16px;cursor:pointer}
+.result{margin-top:15px;background:#eaf2ff;padding:14px;border-radius:8px;font-weight:bold;line-height:1.6}
+footer{text-align:center;padding:25px;color:#666}
 </style>
 </head>
 <body>
-<h1>SmartTools-PK</h1>
-<p>Welcome to ToolMaster Hub</p>
-<p>Free online tools for Pakistan</p>
-<div class="card">🧮 Calculator Tools</div>
-<div class="card">📝 Text Tools</div>
-<div class="card">🖼️ Image Tools</div>
+<header><h2>🛠️ SmartTools-PK</h2></header>
+<section class="hero">
+<h1>Free Online Calculators</h1>
+<p>Fast, free tools made for Pakistan 🇵🇰</p>
+<input id="search" placeholder="🔍 Search tools..." onkeyup="searchTools()">
+</section>
+
+<div class="grid" id="grid">
+<div class="card" onclick="showTool('age')"><div class="icon">🎂</div><h3>Age Calculator</h3><p>Calculate exact age</p></div>
+<div class="card" onclick="showTool('percent')"><div class="icon">📊</div><h3>Percentage Calculator</h3><p>Calculate percentages</p></div>
+<div class="card" onclick="showTool('discount')"><div class="icon">🏷️</div><h3>Discount Calculator</h3><p>Find sale price</p></div>
+<div class="card" onclick="showTool('emi')"><div class="icon">🏦</div><h3>Loan EMI Calculator</h3><p>Monthly installment</p></div>
+<div class="card" onclick="showTool('bmi')"><div class="icon">⚖️</div><h3>BMI Calculator</h3><p>Check body mass index</p></div>
+<div class="card" onclick="showTool('unit')"><div class="icon">📏</div><h3>Unit Converter</h3><p>Convert units</p></div>
+<div class="card" onclick="showTool('currency')"><div class="icon">💱</div><h3>Currency Converter</h3><p>USD to PKR</p></div>
+<div class="card" onclick="showTool('gst')"><div class="icon">🧾</div><h3>GST / VAT Calculator</h3><p>Add tax amount</p></div>
+<div class="card" onclick="showTool('tax')"><div class="icon">💼</div><h3>Salary Tax Pakistan</h3><p>Estimate income tax</p></div>
+</div>
+
+<div class="tool" id="age">
+<h2>🎂 Age Calculator</h2>
+<label>Date of Birth</label>
+<input type="date" id="dob">
+<button onclick="calcAge()">Calculate Age</button>
+<div class="result" id="ageResult">Your age will appear here</div>
+</div>
+
+<div class="tool" id="percent">
+<h2>📊 Percentage Calculator</h2>
+<input type="number" id="p1" placeholder="Percentage %">
+<input type="number" id="p2" placeholder="Of number">
+<button onclick="r('percentResult',(v('p1')/100*v('p2')).toFixed(2))">Calculate</button>
+<div class="result" id="percentResult"></div>
+</div>
+
+<div class="tool" id="discount">
+<h2>🏷️ Discount Calculator</h2>
+<input type="number" id="d1" placeholder="Original Price Rs">
+<input type="number" id="d2" placeholder="Discount %">
+<button onclick="r('discountResult','Final Price: Rs '+(v('d1')-v('d1')*v('d2')/100).toFixed(2))">Calculate</button>
+<div class="result" id="discountResult"></div>
+</div>
+
+<div class="tool" id="emi">
+<h2>🏦 Loan EMI Calculator</h2>
+<input type="number" id="e1" placeholder="Loan Amount Rs">
+<input type="number" id="e2" placeholder="Interest Rate % per year">
+<input type="number" id="e3" placeholder="Years">
+<button onclick="calcEMI()">Calculate EMI</button>
+<div class="result" id="emiResult"></div>
+</div>
+
+<div class="tool" id="bmi">
+<h2>⚖️ BMI Calculator</h2>
+<input type="number" id="b1" placeholder="Weight kg">
+<input type="number" id="b2" placeholder="Height cm">
+<button onclick="r('bmiResult','BMI: '+(v('b1')/((v('b2')/100)**2)).toFixed(1))">Calculate</button>
+<div class="result" id="bmiResult"></div>
+</div>
+
+<div class="tool" id="unit">
+<h2>📏 Unit Converter</h2>
+<input type="number" id="u1" placeholder="Kilometers">
+<button onclick="r('unitResult',v('u1')+' km = '+(v('u1')*1000)+' meters = '+(v('u1')*0.621371).toFixed(2)+' miles')">Convert</button>
+<div class="result" id="unitResult"></div>
+</div>
+
+<div class="tool" id="currency">
+<h2>💱 Currency Converter</h2>
+<input type="number" id="c1" placeholder="USD Amount">
+<input type="number" id="c2" placeholder="1 USD = PKR rate">
+<button onclick="r('currencyResult','PKR '+(v('c1')*v('c2')).toLocaleString())">Convert</button>
+<div class="result" id="currencyResult"></div>
+</div>
+
+<div class="tool" id="gst">
+<h2>🧾 GST / VAT Calculator</h2>
+<input type="number" id="g1" placeholder="Amount Rs">
+<input type="number" id="g2" placeholder="GST %" value="18">
+<button onclick="r('gstResult','Total: Rs '+(v('g1')+v('g1')*v('g2')/100).toFixed(2))">Calculate</button>
+<div class="result" id="gstResult"></div>
+</div>
+
+<div class="tool" id="tax">
+<h2>💼 Salary Tax Pakistan</h2>
+<input type="number" id="t1" placeholder="Monthly Salary Rs">
+<button onclick="r('taxResult','Yearly Salary: Rs '+(v('t1')*12).toLocaleString()+'<br>Tax slabs change yearly, please verify from FBR.')">Calculate</button>
+<div class="result" id="taxResult"></div>
+</div>
+
+<footer>© 2026 SmartTools-PK</footer>
+
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function r(id,txt){document.getElementById(id).innerHTML=txt}
+function showTool(id){
+document.querySelectorAll('.tool').forEach(t=>t.style.display='none');
+let el=document.getElementById(id);el.style.display='block';el.scrollIntoView({behavior:'smooth'});
+}
+function searchTools(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none');
+}
+function calcAge(){
+let dob=new Date(document.getElementById('dob').value);
+if(!dob.getTime()){r('ageResult','Please select date of birth');return}
+let now=new Date(),y=now.getFullYear()-dob.getFullYear(),m=now.getMonth()-dob.getMonth(),d=now.getDate()-dob.getDate();
+if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+if(m<0){y--;m+=12}
+let days=Math.floor((now-dob)/86400000);
+r('ageResult',`You are ${y} years, ${m} months and ${d} days old.<br>Total days: ${days.toLocaleString()}`);
+}
+function calcEMI(){
+let p=v('e1'),rate=v('e2')/1200,n=v('e3')*12;
+let emi=rate?p*rate*Math.pow(1+rate,n)/(Math.pow(1+rate,n)-1):p/n;
+r('emiResult','Monthly EMI: Rs '+emi.toFixed(2));
+}
+</script>
 </body>
 </html>
