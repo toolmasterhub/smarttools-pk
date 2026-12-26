@@ -1,82 +1,72 @@
-['passport','📸','Passport Photo',
-`<label>Photo choose karo</label>
-<input type=file id=pPhoto accept=image/*>
-<label>Mulk</label>
-<select id=pCountry>
-<option value="35x45">Pakistan 35x45</option>
-<option value="51x51">India/USA 51x51</option>
-<option value="35x45">UK/Europe 35x45</option>
-<option value="40x60">Saudi 40x60</option>
-<option value="43x55">UAE 43x55</option>
-<option value="33x48">China 33x48</option>
-<option value="50x70">Canada 50x70</option>
-</select>
-<label>Zoom</label>
-<select id=pZoom>
-<option value=1>Normal</option>
-<option value=1.3>Thori zoom</option>
-<option value=1.6>Zyada zoom</option>
-<option value=.8>Chehra chota</option>
-</select>
-<button class=go
-onclick=makePassport()>Photo Banao</button>
-<div id=pPreview></div>
-<button class="go green" id=pDown
-style=display:none
-onclick=downPassport()>
-⬇️ Print Sheet Download</button>`],
-['bijli','⚡','Bijli Bill',
-`<label>Units</label>
-<input type=number id=bUnits placeholder=250>
-<label>Type</label>
-<select id=bType>
-<option value=u>Unprotected</option>
-<option value=p>Protected</option>
-<option value=l>Lifeline</option>
-</select>
-<label>Load kW</label>
-<input type=number id=bLoad value=2>
-<label>Apna Unit Rate</label>
-<input type=number id=bRate placeholder=100>
-<label>Fixed Charges</label>
-<input type=number id=bFixed>
-<label>GST %</label>
-<input type=number id=bGst value=18>
-<button class=go
-onclick=calcBijli()>Calculate</button>
-<div class=res id=bRes
-style=display:none></div>`],
-['photokb','🖼️','Photo KB Kam',
-`<label>Photo choose karo</label>
-<input type=file id=kPhoto accept=image/*>
-<label>Kitne KB tak?</label>
-<select id=kTarget>
-<option>20</option>
-<option selected>50</option>
-<option>100</option>
-<option>200</option>
-<option>500</option>
-</select>
-<button class=go
-onclick=compressPhoto()>
-Size Kam Karo</button>
-<div id=kPreview></div>
-<button class="go green" id=kDown
-style=display:none onclick=downK()>
-⬇️ Download</button>`],
-['walink','💬','WhatsApp Link',
-`<label>Number</label>
-<input id=wNum placeholder="03001234567">
-<label>Message</label>
-<input id=wMsg placeholder="Assalam o Alaikum">
-<button class=go onclick=makeWa()>
-Link Banao</button>
-<div class=res id=wRes
-style=display:none></div>`],
-['qr','🔳','QR Code',
-`<label>Link ya text</label>
-<input id=qText
-placeholder="https://example.com">
-<button class=go onclick=makeQr()>
-QR Banao</button>
-<div id=qPreview></div>`],
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+<title>SmartTools PK - Free Tools</title>
+<meta name="description"
+content="Passport photo maker, bijli bill calculator, photo size reducer and free tools for Pakistan.">
+<style>
+*{box-sizing:border-box;
+font-family:Arial,sans-serif}
+body{margin:0;background:#f3f0ff;color:#222}
+header{background:#7c3aed;color:#fff;
+text-align:center;padding:34px 15px}
+header h1{margin:0;font-size:32px}
+.grid{max-width:900px;margin:20px auto;
+padding:0 12px;display:grid;
+grid-template-columns:
+repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:#fff;border-radius:14px;
+padding:20px 8px;font-weight:bold;
+text-align:center;color:#222;
+text-decoration:none;font-size:16px;
+box-shadow:0 3px 10px #0001}
+.card span{display:block;
+font-size:34px;margin-bottom:8px}
+footer{text-align:center;
+padding:25px;color:#666}
+</style>
+</head>
+<body>
+<header>
+<h1>🛠️ SmartTools PK</h1>
+<p>Free tools, login nahi chahiye</p>
+</header>
+<div class="grid">
+<a class="card" href="passport.html">
+<span>📸</span>Passport Photo</a>
+<a class="card" href="bijli.html">
+<span>⚡</span>Bijli Bill</a>
+<a class="card" href="photo-kb.html">
+<span>🖼️</span>Photo KB Kam</a>
+<a class="card" href="whatsapp.html">
+<span>💬</span>WhatsApp Link</a>
+<a class="card" href="qr.html">
+<span>🔳</span>QR Code</a>
+<a class="card" href="word.html">
+<span>📝</span>Word Counter</a>
+<a class="card" href="age.html">
+<span>🎂</span>Age Calculator</a>
+<a class="card" href="bmi.html">
+<span>⚖️</span>BMI</a>
+<a class="card" href="percentage.html">
+<span>%</span>Percentage</a>
+<a class="card" href="discount.html">
+<span>🏷️</span>Discount</a>
+<a class="card" href="emi.html">
+<span>🏦</span>Loan EMI</a>
+<a class="card" href="zakat.html">
+<span>🕌</span>Zakat</a>
+<a class="card" href="gold.html">
+<span>🥇</span>Sona Tola</a>
+<a class="card" href="marla.html">
+<span>📏</span>Marla Kanal</a>
+<a class="card" href="password.html">
+<span>🔐</span>Password</a>
+</div>
+<footer>SmartTools PK © 2026
+<br>Made in Pakistan 🇵🇰</footer>
+</body>
+</html>
